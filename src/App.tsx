@@ -24,7 +24,11 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        style={themeStyle}
+        style={{
+          ...themeStyle,
+          backgroundColor: "var(--surface)",
+          color: "var(--ink)",
+        }}
         className={`min-h-screen overflow-x-clip ${activePreset.textureClass}`}
       >
         <PreviewBanner />
