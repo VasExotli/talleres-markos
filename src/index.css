@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--surface, #f4f4f5);
+    color: var(--ink, #09090b);
+    font-family: var(--font-body, 'Manrope', system-ui, sans-serif);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle architectural textures per theme preset */
+.texture-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.texture-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(250, 250, 250, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 250, 250, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.texture-dots-gold {
+  background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.texture-concrete-grid {
+  background-image:
+    linear-gradient(to right, rgba(12, 10, 9, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 10, 9, 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Subtle dark slab pattern for contrast sections */
+.texture-contrast-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
