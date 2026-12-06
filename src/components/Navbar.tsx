@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Phone, Sun, X } from "lucide-react";
 import { buildWhatsAppUrl, clientConfig } from "../data/clientConfig";
 
 const NAV_LINKS = [
@@ -10,7 +10,12 @@ const NAV_LINKS = [
   { href: "#ubicacion", label: "Ubicación" },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  isDark: boolean;
+  onToggleColorMode: () => void;
+}
+
+export function Navbar({ isDark, onToggleColorMode }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const whatsappDirectUrl = buildWhatsAppUrl(
@@ -68,6 +73,26 @@ export function Navbar() {
             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{clientConfig.phoneShort}</span>
           </a>
+
+          <button
+            type="button"
+            onClick={onToggleColorMode}
+            aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+            title={isDark ? "Modo claro" : "Modo oscuro"}
+            className="inline-flex h-10 w-10 items-center justify-center border cursor-pointer transition-opacity hover:opacity-80"
+            style={{
+              backgroundColor: "var(--surface-elevated)",
+              borderColor: "var(--border-hairline)",
+              color: "var(--ink)",
+              borderRadius: "var(--radius-btn)",
+            }}
+          >
+            {isDark ? (
+              <Sun className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Moon className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
 
           <motion.a
             href="#pedir-cita"

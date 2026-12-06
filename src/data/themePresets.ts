@@ -8,6 +8,8 @@ export type ThemeKey =
 
 export type HeroVariant = "editorial" | "split" | "poster";
 
+export type ColorMode = "light" | "dark";
+
 export interface ThemePreset {
   id: ThemeKey;
   label: string;
@@ -149,4 +151,74 @@ export const THEME_PRESETS: Record<ThemeKey, ThemePreset> = {
 
 export function getThemeStyle(themeKey: ThemeKey): CSSProperties {
   return THEME_PRESETS[themeKey].cssVars as unknown as CSSProperties;
+}
+
+export function getResolvedTheme(
+  themeKey: ThemeKey,
+  mode: ColorMode
+): { style: CSSProperties; textureClass: string; isDark: boolean } {
+  const preset = THEME_PRESETS[themeKey];
+  const wantDark = mode === "dark";
+
+  if (wantDark === preset.isDark) {
+    return {
+      style: preset.cssVars as unknown as CSSProperties,
+      textureClass: preset.textureClass,
+      isDark: preset.isDark,
+    };
+  }
+
+  if (wantDark) {
+    const accentOnSurface =
+      themeKey === "swiss-precision"
+        ? "#F87171"
+        : themeKey === "industrial-garage"
+          ? "#FBBF24"
+          : preset.cssVars["--accent-on-surface"];
+
+    return {
+      style: {
+        ...preset.cssVars,
+        "--surface": "#09090B",
+        "--surface-elevated": "#111114",
+        "--surface-contrast": "#141418",
+        "--surface-contrast-elevated": "#1D1D22",
+        "--ink": "#FAFAFA",
+        "--ink-muted": "#A1A1AA",
+        "--ink-contrast": "#FAFAFA",
+        "--ink-contrast-muted": "#A1A1AA",
+        "--accent-on-surface": accentOnSurface,
+        "--border-hairline": "rgba(250, 250, 250, 0.12)",
+        "--border-contrast": "rgba(250, 250, 250, 0.14)",
+      } as unknown as CSSProperties,
+      textureClass: "texture-grid-dark",
+      isDark: true,
+    };
+  }
+
+  const accentOnSurface =
+    themeKey === "obsidian-racing"
+      ? "#C2410C"
+      : themeKey === "luxury-detailing"
+        ? "#9A7B16"
+        : preset.cssVars["--accent-on-surface"];
+
+  return {
+    style: {
+      ...preset.cssVars,
+      "--surface": "#F4F4F5",
+      "--surface-elevated": "#FFFFFF",
+      "--surface-contrast": "#09090B",
+      "--surface-contrast-elevated": "#141418",
+      "--ink": "#09090B",
+      "--ink-muted": "#52525B",
+      "--ink-contrast": "#FAFAFA",
+      "--ink-contrast-muted": "#A1A1AA",
+      "--accent-on-surface": accentOnSurface,
+      "--border-hairline": "rgba(9, 9, 11, 0.12)",
+      "--border-contrast": "rgba(250, 250, 250, 0.14)",
+    } as unknown as CSSProperties,
+    textureClass: "texture-grid-light",
+    isDark: false,
+  };
 }
